@@ -1,25 +1,31 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\navee\\Desktop\\Sales_crm\\backend\\AcxiomCRM.Api.csproj": {}
+    "D:\\Sales_crm\\backend\\AcxiomCRM.Api.csproj": {}
   },
   "projects": {
-    "C:\\Users\\navee\\Desktop\\Sales_crm\\backend\\AcxiomCRM.Api.csproj": {
+    "D:\\Sales_crm\\backend\\AcxiomCRM.Api.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\navee\\Desktop\\Sales_crm\\backend\\AcxiomCRM.Api.csproj",
+        "projectUniqueName": "D:\\Sales_crm\\backend\\AcxiomCRM.Api.csproj",
         "projectName": "AcxiomCRM.Api",
-        "projectPath": "C:\\Users\\navee\\Desktop\\Sales_crm\\backend\\AcxiomCRM.Api.csproj",
-        "packagesPath": "C:\\Users\\navee\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\navee\\Desktop\\Sales_crm\\backend\\obj\\",
+        "projectPath": "D:\\Sales_crm\\backend\\AcxiomCRM.Api.csproj",
+        "packagesPath": "C:\\Users\\divya\\.nuget\\packages\\",
+        "outputPath": "D:\\Sales_crm\\backend\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "C:\\Users\\navee\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\divya\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -39,7 +45,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.400"
+        "SdkAnalysisLevel": "11.0.100"
       },
       "frameworks": {
         "net10.0": {
@@ -90,7 +96,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.AspNetCore": "(,10.0.32767]",
             "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",
