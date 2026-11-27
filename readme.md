@@ -5,18 +5,18 @@ A role-based sales CRM built with an **ASP.NET Core 10 Web API**, **EF Core 10 +
 It covers customers, leads (with transactional lead-to-customer conversion), an opportunity pipeline with weighted revenue, follow-ups with overdue detection, activity logging, RBAC, account lockout, a dashboard, CSV reports, and an audit log.
 
 ## Demo run 
-** Login Page ** 
+**Login Page** 
 ![Login Image](image.png)
 
-** Admin  Dashboard**
+**Admin  Dashboard**
 
 ![Admin Dashboard](image-1.png)
 
-** Sales Executive Dashboard**
+**Sales Executive Dashboard**
 
 ![Sales Executive ](image-2.png)
 
-** Manager  Dashboard**
+**Manager  Dashboard**
 
 ![Manager Dashboard](image-3.png)
 
