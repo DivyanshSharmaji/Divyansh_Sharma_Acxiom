@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit Logs - AcxiomCRM</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-layout">
+        <aside id="sidebar" class="sidebar"></aside>
+
+        <div class="main-area">
+            <header class="topbar">
+                <h5 class="mb-0 fw-semibold">Audit Logs</h5>
+                <div id="topbarUser" class="d-flex align-items-center"></div>
+            </header>
+
+            <main class="content-body">
+                <div class="card table-card mb-4">
+                    <div class="card-body py-3 d-flex flex-wrap align-items-end gap-2">
+                        <div>
+                            <label for="userFilter" class="form-label small mb-1">User</label>
+                            <select id="userFilter" class="form-select form-select-sm" style="width: 170px;">
+                                <option value="">All Users</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="moduleFilter" class="form-label small mb-1">Module</label>
+                            <select id="moduleFilter" class="form-select form-select-sm" style="width: 145px;">
+                                <option value="">All Modules</option>
+                                <option value="Auth">Auth</option>
+                                <option value="User">User</option>
+                                <option value="Customer">Customer</option>
+                                <option value="Lead">Lead</option>
+                                <option value="Opportunity">Opportunity</option>
+                                <option value="FollowUp">FollowUp</option>
+                                <option value="Activity">Activity</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="actionFilter" class="form-label small mb-1">Action</label>
+                            <select id="actionFilter" class="form-select form-select-sm" style="width: 145px;">
+                                <option value="">All Actions</option>
+                                <option value="Login">Login</option>
+                                <option value="FailedLogin">FailedLogin</option>
+                                <option value="AccountLocked">AccountLocked</option>
+                                <option value="Logout">Logout</option>
+                                <option value="Create">Create</option>
+                                <option value="Update">Update</option>
+                                <option value="Delete">Delete</option>
+                                <option value="Convert">Convert</option>
+                                <option value="Complete">Complete</option>
+                                <option value="RoleChange">RoleChange</option>
+                                <option value="PasswordReset">PasswordReset</option>
+                                <option value="AccountUnlocked">AccountUnlocked</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="fromDate" class="form-label small mb-1">From</label>
+                            <input type="date" id="fromDate" class="form-control form-control-sm">
+                        </div>
+                        <div>
+                            <label for="toDate" class="form-label small mb-1">To</label>
+                            <input type="date" id="toDate" class="form-control form-control-sm">
+                        </div>
+                        <button id="filterBtn" class="btn btn-primary btn-sm">Apply</button>
+                        <button id="resetBtn" class="btn btn-outline-secondary btn-sm">Reset</button>
+                    </div>
+                </div>
+
+                <div class="card table-card">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0 small">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>User</th>
+                                    <th>Action</th>
+                                    <th>Module</th>
+                                    <th>Record ID</th>
+                                    <th>IP Address</th>
+                                    <th class="text-end">Details</th>
+                                </tr>
+                            </thead>
+                            <tbody id="auditTableBody">
+                                <tr><td colspan="7" class="text-center text-muted py-4">Loading audit logs...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Audit Snapshot Modal -->
+    <div class="modal fade" id="auditDetailModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Audit Entry Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="auditDetailBody"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auditlogs.js"></script>
+</body>
+</html>

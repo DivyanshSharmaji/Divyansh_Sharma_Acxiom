@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User &amp; Role Management - AcxiomCRM</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-layout">
+        <aside id="sidebar" class="sidebar"></aside>
+
+        <div class="main-area">
+            <header class="topbar">
+                <h5 class="mb-0 fw-semibold">User &amp; Role Management</h5>
+                <div id="topbarUser" class="d-flex align-items-center"></div>
+            </header>
+
+            <main class="content-body">
+                <div class="card table-card mb-4">
+                    <div class="card-body py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <div class="d-flex flex-wrap gap-2">
+                            <input type="text" id="searchInput" class="form-control form-control-sm" style="width: 240px;"
+                                   placeholder="Search name or email...">
+                            <select id="roleFilter" class="form-select form-select-sm" style="width: 160px;">
+                                <option value="">All Roles</option>
+                                <option value="Admin">Admin</option>
+                                <option value="Manager">Manager</option>
+                                <option value="SalesExecutive">SalesExecutive</option>
+                            </select>
+                            <button id="searchBtn" class="btn btn-outline-primary btn-sm">Filter</button>
+                            <button id="resetBtn" class="btn btn-outline-secondary btn-sm">Reset</button>
+                        </div>
+                        <button id="addUserBtn" class="btn btn-primary btn-sm">+ Create User</button>
+                    </div>
+                </div>
+
+                <div class="card table-card">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Full Name</th>
+                                    <th>Email</th>
+                                    <th>Primary Role</th>
+                                    <th>Account Status</th>
+                                    <th>Lockout Status</th>
+                                    <th>Created</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <tr><td colspan="7" class="text-center text-muted py-4">Loading users...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Create User Modal -->
+    <div class="modal fade" id="createUserModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form id="createUserForm" novalidate>
+                    <div class="modal-header">
+                        <h5 class="modal-title">Create User</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="newFullName" class="form-label">Full Name *</label>
+                            <input type="text" id="newFullName" class="form-control" maxlength="100" required>
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="newEmail" class="form-label">Email Address *</label>
+                            <input type="email" id="newEmail" class="form-control" maxlength="150" required>
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="newPassword" class="form-label">Initial Password *</label>
+                            <input type="password" id="newPassword" class="form-control" required>
+                            <div class="form-text">Min 8 chars, uppercase, lowercase, digit, special char.</div>
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="newRole" class="form-label">Primary Role *</label>
+                            <select id="newRole" class="form-select">
+                                <option value="SalesExecutive">SalesExecutive</option>
+                                <option value="Manager">Manager</option>
+                                <option value="Admin">Admin</option>
+                            </select>
+                        </div>
+                        <div class="form-check">
+                            <input type="checkbox" id="newIsActive" class="form-check-input" checked>
+                            <label for="newIsActive" class="form-check-label">Account Active</label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" id="createUserBtn" class="btn btn-primary">Create User</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit User Modal -->
+    <div class="modal fade" id="editUserModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form id="editUserForm" novalidate>
+                    <div class="modal-header">
+                        <h5 class="modal-title">Edit User &amp; Role</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="editUserId">
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="text" id="editUserEmail" class="form-control" disabled>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editFullName" class="form-label">Full Name *</label>
+                            <input type="text" id="editFullName" class="form-control" maxlength="100" required>
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editRole" class="form-label">Primary Role *</label>
+                            <select id="editRole" class="form-select">
+                                <option value="SalesExecutive">SalesExecutive</option>
+                                <option value="Manager">Manager</option>
+                                <option value="Admin">Admin</option>
+                            </select>
+                        </div>
+                        <div class="form-check">
+                            <input type="checkbox" id="editIsActive" class="form-check-input">
+                            <label for="editIsActive" class="form-check-label">Account Active</label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" id="saveEditUserBtn" class="btn btn-primary">Update User</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reset Password Modal -->
+    <div class="modal fade" id="resetPassModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form id="resetPassForm" novalidate>
+                    <div class="modal-header">
+                        <h5 class="modal-title">Reset User Password</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="resetUserId">
+                        <p class="small text-muted" id="resetUserLabel"></p>
+                        <div class="mb-3">
+                            <label for="resetNewPassword" class="form-label">New Password *</label>
+                            <input type="password" id="resetNewPassword" class="form-control" required>
+                            <div class="form-text">Min 8 chars, uppercase, lowercase, digit, special char.</div>
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="mb-2">
+                            <label for="resetConfirmPassword" class="form-label">Confirm Password *</label>
+                            <input type="password" id="resetConfirmPassword" class="form-control" required>
+                            <div class="invalid-feedback"></div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" id="confirmResetBtn" class="btn btn-warning">Reset Password</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/users.js"></script>
+</body>
+</html>
