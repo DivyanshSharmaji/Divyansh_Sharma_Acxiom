@@ -4,6 +4,13 @@ A role-based sales CRM built with an **ASP.NET Core 10 Web API**, **EF Core 10 +
 
 It covers customers, leads (with transactional lead-to-customer conversion), an opportunity pipeline with weighted revenue, follow-ups with overdue detection, activity logging, RBAC, account lockout, a dashboard, CSV reports, and an audit log.
 
+## Demo run 
+![Login Image](image.png)
+
+``` Admin  Dashboard 
+```
+![Admin Dashboard](image-1.png)
+
 ## Architecture
 
 ```text
@@ -239,3 +246,4 @@ dotnet ef database drop --force        # wipes everything, then run database upd
 | Bounced to login or `401` after signing in | Open the frontend via `localhost:5500`, not `127.0.0.1` or `file://` |
 | `Cannot reach backend server` | Start `dotnet run` and check the port matches `API_BASE` |
 | MySQL `Access denied for user 'root'` | Fix `Pwd=` in `backend/appsettings.json` |
+

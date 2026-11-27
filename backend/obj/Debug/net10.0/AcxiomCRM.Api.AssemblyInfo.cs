@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AcxiomCRM.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e3056878f2e9837454e9b110dc8f1df9740b7c45")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+02681ea240243971fa03f6874c74f11d15ffc2e1")]
 [assembly: System.Reflection.AssemblyProductAttribute("AcxiomCRM.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AcxiomCRM.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
